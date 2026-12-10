@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tabuada Sombria com a Nimbi</title>
+<meta name="claude:search" content="Jogo de treino da tabuada em estilo gótico fofo (kawaii escuro), em português. Uma nuvem escura com asas de morcego, a Nimbi, acompanha o treino; 36 corações, um por conta, acendem-se a cor-de-rosa à medida que a conta fica decorada. Capítulos com truques de memorização, teclado no ecrã, os erros voltam, o progresso e os títulos ficam guardados. Preto e cor-de-rosa com caveirinhas, estrelas e corações; parecido com cartões de memorização.">
+<meta name="theme-color" content="#0e0b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tabuada">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fofo mas com atitude — kawaii escuro para uma rapariga de 13 anos
+IDEA: um caderno gótico fofo: costuras cor-de-rosa, caveirinhas, estrelas e uma nuvem-mascote
+PICTURE: a Nimbi (nuvem escura com asas de morcego e gancho de caveira) e o mapa de 36 corações
+COLOUR and TYPE: preto, cor-de-rosa choque, lilás; Mochiy Pop One + M PLUS Rounded 1c
+LAYOUT: Nimbi e título, mapa, capítulos, como funciona; treino em ecrã inteiro com a Nimbi a reagir */
+:root{color-scheme:dark;--bg:#0e0b10;--pan:#1a1420;--edge:#3a2d45;--ink:#f6eef9;--mut:#bfb0cc;--pink:#ff4fa0;--lil:#b9a3ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='%23ff4fa0' opacity='.11'%3E%3Cpath fill-rule='evenodd' d='M30 20a10 10 0 1 0 .01 0zM26 29a2.6 2.6 0 1 0 .01 0zM34 29a2.6 2.6 0 1 0 .01 0z'/%3E%3Crect x='25' y='36' width='10' height='6' rx='2'/%3E%3Cpath d='M110 85l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3Cpath d='M70 125c-6-6-13-1-10 5 2 5 10 9 10 9s8-4 10-9c3-6-4-11-10-5z'/%3E%3C/g%3E%3C/svg%3E")}
+h1,h2,.big{font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(22px,3vw,30px)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.pnl{background:var(--pan);border:2px solid var(--edge);border-radius:22px;outline:2px dashed rgba(255,79,160,.35);outline-offset:-9px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.nimbi .e-h,.nimbi .e-s{display:none}
+.happy .e-n,.sad .e-n{display:none}.happy .e-h,.sad .e-s{display:inline}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(22px,4vw,44px);align-items:stretch}
+.hero{padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,30%,200px);gap:8px 16px;align-items:center}
+.hero h1{font-size:clamp(32px,5.4vw,50px)}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.nimbi{width:100%;height:auto;display:block;animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.bub{grid-column:1/-1;background:#fff;color:#1b1322;border-radius:22px;padding:10px 18px;font-weight:800;position:relative;justify-self:start}
+.bub::after{content:"";position:absolute;right:40px;top:-12px;border:12px solid transparent;border-bottom-color:#fff;border-top:0}
+.lead{grid-column:1/-1;color:var(--mut);margin:6px 0 4px;max-width:48ch}
+.rank{grid-column:1/-1;display:flex;gap:4px 14px;align-items:baseline;flex-wrap:wrap}
+.rank b{font-family:"Mochiy Pop One";font-weight:400;font-size:24px;color:var(--pink)}
+.rank span{color:var(--mut);font-weight:700}
+.meter{grid-column:1/-1;height:12px;background:#2d2238;border-radius:8px;overflow:hidden;max-width:360px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--lil),var(--pink));width:0;transition:width .6s}
+.map{padding:clamp(16px,2.6vw,26px)}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(3px,.8vw,8px)}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed #4a3d55;background:transparent;color:#9d8fab;font-size:13px;font-weight:800;display:grid;place-items:center;padding:0;transition:background .3s,box-shadow .3s}
+.st.l1{border:2px solid #6b5580;background:#2d2238;color:var(--ink)}
+.st.l2{border:2px solid var(--lil);background:var(--lil);color:#1a1022}
+.st.l3{border:2px solid #ffd1e7;background:var(--pink);color:#fff;box-shadow:0 0 14px 2px rgba(255,79,160,.55)}
+.st.sel{outline:3px solid #fff;outline-offset:3px}
+.info{min-height:4.8em;margin-top:14px;color:var(--mut);font-size:15px}
+.info b{color:var(--ink);font-size:18px}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.hero{grid-template-columns:minmax(0,1fr) 110px}}
+</style>
+<header class="band top" style="padding-top:max(24px,env(safe-area-inset-top))">
+ <div class="hero pnl">
+  <h1>Tabuada <em>Sombria</em></h1>
+  <svg class="nimbi" viewBox="0 0 220 190" role="img" aria-label="A Nimbi, uma nuvem escura fofinha com asas de morcego">
+   <defs><linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="150"><stop offset="0" stop-color="#5a4870"/><stop offset="1" stop-color="#2a2034"/></linearGradient></defs>
+   <ellipse cx="110" cy="182" rx="50" ry="6" fill="#000" opacity=".5"/>
+   <path d="M54 98C32 72 16 66 4 74c10 6 8 18 4 26 10-4 14 6 12 14 10-8 18-2 24 4z" fill="#1b1322" stroke="#ff4fa0" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M166 98c22-26 38-32 50-24-10 6-8 18-4 26-10-4-14 6-12 14-10-8-18-2-24 4z" fill="#1b1322" stroke="#ff4fa0" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M112 140 98 164h12l-8 20 22-28h-12l8-16z" fill="#ff4fa0"/>
+   <g fill="#ff4fa0"><circle cx="72" cy="104" r="41"/><circle cx="110" cy="78" r="49"/><circle cx="150" cy="104" r="39"/><rect x="66" y="100" width="90" height="48" rx="24"/></g>
+   <g fill="url(#cg)"><circle cx="72" cy="104" r="37"/><circle cx="110" cy="78" r="45"/><circle cx="150" cy="104" r="35"/><rect x="69" y="103" width="84" height="42" rx="21"/></g>
+   <path d="M76 74q14-24 42-28" stroke="#fff" stroke-opacity=".22" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <g transform="translate(146 40) rotate(16)">
+    <path d="M-24 0-11-9v18zM24 0 11-9v18z" fill="#ff4fa0"/>
+    <circle cy="-2" r="11" fill="#fff"/><rect x="-6" y="5" width="12" height="7" rx="2" fill="#fff"/>
+    <circle cx="-4" cy="-2" r="3" fill="#1b1322"/><circle cx="4" cy="-2" r="3" fill="#1b1322"/>
+   </g>
+   <ellipse cx="78" cy="122" rx="8" ry="4.5" fill="#ff4fa0" opacity=".55"/><ellipse cx="142" cy="122" rx="8" ry="4.5" fill="#ff4fa0" opacity=".55"/>
+   <g class="e-n">
+    <ellipse cx="92" cy="102" rx="11" ry="13" fill="#fff"/><ellipse cx="128" cy="102" rx="11" ry="13" fill="#fff"/>
+    <circle cx="94" cy="105" r="7.5" fill="#120d16"/><circle cx="130" cy="105" r="7.5" fill="#120d16"/>
+    <circle cx="97" cy="101" r="3" fill="#fff"/><circle cx="133" cy="101" r="3" fill="#fff"/>
+    <path d="M102 120q4 5 8 0 4 5 8 0" stroke="#ff9ccb" stroke-width="3" fill="none" stroke-linecap="round"/>
+   </g>
+   <g class="e-h">
+    <path d="M81 106q11-14 22 0M117 106q11-14 22 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M101 118h18q0 11-9 11t-9-11z" fill="#ff4fa0"/>
+   </g>
+   <g class="e-s">
+    <ellipse cx="92" cy="104" rx="10" ry="11" fill="#fff"/><ellipse cx="128" cy="104" rx="10" ry="11" fill="#fff"/>
+    <circle cx="92" cy="109" r="6.5" fill="#120d16"/><circle cx="128" cy="109" r="6.5" fill="#120d16"/>
+    <path d="M80 88l20 6M140 88l-20 6" stroke="#f6eef9" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M84 118q-6 10 0 13 6-3 0-13z" fill="#8fd3ff"/>
+    <path d="M103 127q7-7 14 0" stroke="#ff9ccb" stroke-width="3" fill="none" stroke-linecap="round"/>
+   </g>
+  </svg>
+  <div class="bub">Olá, sou a Nimbi! São só 36 contas — tu consegues ♡</div>
+  <p class="lead">7×8 e 8×7 são a mesma coisa, e ×1 e ×10 toda a gente já sabe. Por isso a tabuada inteira cabe em 36 corações. Acende-os todos — chegam 5–7 minutos por dia.</p>
+  <div class="rank"><b id="rk">Morceguinho</b><span id="cnt">0 de 36 corações acesos</span></div>
+  <div class="meter"><i id="bar"></i></div>
+ </div>
+ <div class="map pnl">
+  <div class="grid" id="grid"></div>
+  <div class="info" id="info">Toca num coração para ver a resposta e um truque para a decorar.</div>
+  <div class="legend"><span><i style="border:2px dashed #4a3d55"></i>por aprender</span><span><i style="background:#2d2238;border:2px solid #6b5580"></i>já vi</span><span><i style="background:var(--lil)"></i>quase</span><span><i style="background:var(--pink)"></i>aceso</span></div>
+ </div>
+</header>
+
+<style>
+.ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.m{text-align:left;display:flex;flex-direction:column;gap:6px;min-height:150px;padding:20px 22px;transition:transform .15s,border-color .15s}
+.m:hover{transform:translateY(-3px);border-color:var(--pink)}
+.m h3{margin:0;font-family:"Mochiy Pop One";font-weight:400;font-size:17px;line-height:1.25}
+.m p{margin:0;color:var(--mut);font-size:15px}
+.m .pr{margin-top:auto;font-size:13px;font-weight:800;color:var(--pink)}
+.m.rec{background:var(--pink);border-color:var(--pink);outline-color:rgba(255,255,255,.55);color:#fff}
+.m.rec p,.m.rec .pr{color:#fff}
+</style>
+<section class="band"><h2>Escolhe um capítulo</h2><div class="ms" id="ms"></div></section>
+
+<style>
+.how ul{margin:14px 0 18px;padding-left:20px;max-width:70ch;color:var(--mut);display:grid;gap:8px}
+.how li b{color:var(--ink)}
+.ghost{min-height:44px;padding:0 18px;border-radius:14px;background:none;border:2px solid var(--edge);color:var(--mut);font-weight:700}
+.conf{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 0 4px;color:var(--mut)}
+.danger{min-height:44px;padding:0 18px;border-radius:14px;border:0;background:var(--pink);color:#fff;font-weight:800}
+</style>
+<section class="band how">
+ <h2>Como funciona</h2>
+ <ul>
+  <li><b>Um coração por conta.</b> Cada resposta certa e rápida (menos de 12 segundos) faz o coração subir um nível. À terceira, acende-se a cor-de-rosa.</li>
+  <li><b>Lenta também conta</b>, mas o coração só cresce com respostas rápidas. O objetivo é lembrar logo, não fazer a conta de cabeça.</li>
+  <li><b>Erraste? Faz parte do treino.</b> A Nimbi mostra um truque, tu escreves a resposta certa e essa conta volta daqui a duas perguntas.</li>
+  <li><b>Todos os dias um pouco.</b> Um «Treino diário» são 12 perguntas, uns 3–5 minutos.</li>
+  <li><b>Sons.</b> Cada resposta certa toca um som. O botão ♪ no canto, durante o treino, liga e desliga os sons.</li>
+  <li><b>O progresso fica guardado neste telemóvel</b>, no navegador. Abre sempre aqui e não uses o modo anónimo.</li>
+ </ul>
+ <button class="ghost" id="reset">Apagar progresso</button>
+ <span class="conf" id="conf" hidden>Apagar todos os corações? <button class="danger" id="yes">Sim, apagar</button><button class="ghost" id="no">Cancelar</button></span>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;padding-top:max(16px,env(safe-area-inset-top))!important;background:inherit;background-color:var(--bg);display:none;flex-direction:column;z-index:10;padding:16px max(4vw,16px) 20px;overflow:auto}
+.ov.on{display:flex}
+.hud{display:flex;align-items:center;gap:12px;max-width:520px;width:100%;margin:0 auto}
+.x{background:var(--pan);border:2px solid var(--edge);border-radius:14px;min-width:44px;height:44px;font-size:18px}
+.fuel{flex:1;height:12px;background:#2d2238;border-radius:8px;overflow:hidden}
+.fuel i{display:block;height:100%;background:linear-gradient(90deg,var(--lil),var(--pink));width:0;transition:width .3s}
+#sc{color:var(--mut);font-size:14px;font-weight:800;white-space:nowrap}
+.stage{max-width:520px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;padding:12px 0}
+.qbox{position:relative;padding:14px 12px 20px;display:grid;justify-items:center;gap:4px}
+.mini{width:96px}.mini .nimbi{animation:none}
+.q{font-family:"Mochiy Pop One";font-size:clamp(42px,12vw,68px);line-height:1.1}
+.pow{position:absolute;right:10px;top:12px;font-family:"Mochiy Pop One";font-size:22px;color:#fff;background:var(--pink);border-radius:999px;padding:6px 14px;transform:rotate(8deg);opacity:0;pointer-events:none}
+.pow.go{animation:pop .75s ease-out}
+@keyframes pop{0%{opacity:0;transform:rotate(8deg) scale(.4)}25%{opacity:1;transform:rotate(-4deg) scale(1.15)}70%{opacity:1;transform:rotate(6deg) scale(1)}100%{opacity:0;transform:rotate(6deg) scale(1)}}
+.ans{font-family:"Mochiy Pop One";font-size:38px;min-height:58px;border-bottom:4px solid var(--edge);width:160px;margin:0 auto}
+.ans.ok{border-color:var(--pink);color:var(--pink)}.ans.bad{border-color:var(--mut);color:var(--mut);text-decoration:line-through}
+.tm{height:6px;background:#2d2238;border-radius:4px;overflow:hidden;width:160px;margin:0 auto}
+.tm i{display:block;height:100%;background:var(--pink);width:100%}
+.fb{min-height:5em;color:var(--mut);font-size:16px}
+.fb b{color:var(--ink);font-size:18px}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:360px;width:100%;margin:0 auto}
+.pad button{height:56px;border-radius:16px;border:2px solid var(--edge);background:var(--pan);font-size:24px;font-weight:800;touch-action:manipulation}
+.pad button:active{background:#2d2238}
+.pad .go{background:var(--pink);border-color:var(--pink);color:#fff;font-size:18px}
+.end p{margin:0}
+.end .big{font-size:clamp(26px,7vw,38px)}
+.mis{text-align:left;padding:16px 18px;display:grid;gap:10px;color:var(--mut);font-size:15px}
+.mis b{color:var(--ink)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.btn{min-height:48px;padding:0 22px;border-radius:16px;border:0;background:var(--pink);color:#fff;font-weight:800}
+.btn.alt{background:var(--pan);border:2px solid var(--edge);color:var(--ink)}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Treino">
+ <div class="hud"><button class="x" id="quit" aria-label="Voltar ao mapa">✕</button><div class="fuel"><i id="fuel"></i></div><span id="sc"></span><button class="x" id="snd" aria-label="Ligar ou desligar o som">♪</button></div>
+ <div class="stage" id="stage">
+  <div class="qbox pnl"><div class="mini" id="mini"></div><div class="q" id="q"></div><div class="pow" id="pow"></div></div>
+  <div class="ans" id="ans">&nbsp;</div>
+  <div class="tm"><i id="tmr"></i></div>
+  <div class="fb" id="fb"></div>
+ </div>
+ <div class="pad" id="pad"></div>
+ <div class="stage end" id="end" hidden></div>
+</div>
+
+<script>
+{
+const K='mult-quest-v1',$=id=>document.getElementById(id);
+let S={l:{},last:'',streak:0};
+try{const r=JSON.parse(localStorage.getItem(K));if(r&&r.l)S=r}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const F=[];for(let b=2;b<=9;b++)for(let a=2;a<=b;a++)F.push([a,b]);
+const key=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b);
+const lv=k=>S.l[k]||0;
+const litOf=list=>list.filter(f=>lv(key(f[0],f[1]))===3).length;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const LV=['por aprender','já vi','quase','aceso ♡'];
+const POW=['Kawaii!','Sugoi!','Yatta!','Brutal!','Perfeito!'];
+const R=['Morceguinho','Fantasminha','Bruxinha','Rainha da Noite','Lenda Sombria'];
+
+$('mini').innerHTML=document.querySelector('.hero .nimbi').outerHTML;
+
+let AC=null;
+function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+function tone(f,t0,d,type,v){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';o.frequency.value=f;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v||.18,t0+.015);g.gain.exponentialRampToValueAtTime(.0008,t0+d);
+ o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
+function sfx(kind){
+ if(S.mute)return;const a=ac();if(!a)return;const n=a.currentTime+.01;
+ try{
+  if(kind==='ok')[880,1318.5].forEach((f,i)=>tone(f,n+i*.08,.35));
+  else if(kind==='soft')[659.3,880].forEach((f,i)=>tone(f,n+i*.09,.3,'sine',.13));
+  else if(kind==='lit'){[784,988,1175,1568].forEach((f,i)=>tone(f,n+i*.07,.5));tone(2093,n+.3,.7,'sine',.08)}
+  else if(kind==='win'){[523.3,659.3,784,1046.5].forEach((f,i)=>tone(f,n+i*.11,.45));[1046.5,1318.5,1568].forEach(f=>tone(f,n+.5,1,'sine',.09))}
+ }catch(e){}
+}
+function sndUI(){const b=$('snd');b.setAttribute('aria-pressed',String(!S.mute));b.style.opacity=S.mute?.35:1;b.style.textDecoration=S.mute?'line-through':'none'}
+$('snd').addEventListener('click',()=>{S.mute=!S.mute;save();sndUI();sfx('ok')});
+sndUI();
+const mood=m=>{$('mini').className='mini'+(m?' '+m:'')};
+
+function hint(a,b){
+ const x=Math.min(a,b),y=Math.max(a,b),p=x*y,has=n=>x===n||y===n,o=n=>x===n?y:x;
+ if(x===7&&y===8)return 'Lembra a sequência 5-6-7-8: 56 = 7×8.';
+ if(x===y)return `Quadrado — decora como um par: ${x}×${x} = ${p}.`;
+ if(has(2)){const m=o(2);return `×2 — é só dobrar: ${m} + ${m} = ${p}.`}
+ if(has(5)){const m=o(5);return `×5 — é metade de ×10: ${m}×10 = ${m*10}, metade é ${p}.`}
+ if(has(9)){const m=o(9);return `×9 — é ×10 menos uma vez: ${m*10} − ${m} = ${p}. Os algarismos da resposta somam 9.`}
+ if(has(4)){const m=o(4);return `×4 — dobra duas vezes: ${m} → ${m*2} → ${p}.`}
+ if(has(8)){const m=o(8);return `×8 — dobra três vezes: ${m} → ${m*2} → ${m*4} → ${p}.`}
+ if(has(6)){const m=o(6);return `×6 — é ×5 e mais uma vez: ${m*5} + ${m} = ${p}.`}
+ const m=o(3);return `×3 — dobra e soma mais uma vez: ${m*2} + ${m} = ${p}.`;
+}
+
+const M=[
+ {id:'smart',t:'Treino diário',d:'A Nimbi escolhe os corações que ainda faltam e mais dois antigos para rever. O melhor modo para todos os dias.',f:()=>true,rec:1},
+ {id:'easy',t:'Cap. 1 · A noite começa',d:'×2, ×5 e ×9 — cada uma tem um truque simples. Depois delas, mais de metade do mapa fica aceso.',f:(a,b)=>[a,b].some(n=>n===2||n===5||n===9)},
+ {id:'sq',t:'Cap. 2 · O espelho',d:'2×2, 3×3 … 9×9 — contas-espelho. A partir delas chegas facilmente às vizinhas.',f:(a,b)=>a===b},
+ {id:'34',t:'Cap. 3 · ×3 e ×4',d:'Dobrar e somar, dobrar duas vezes.',f:(a,b)=>[a,b].some(n=>n===3||n===4)},
+ {id:'hard',t:'Cap. 4 · A tempestade',d:'×6, ×7 e ×8 — as mais difíceis. Vem aqui quando os primeiros capítulos estiverem acesos.',f:(a,b)=>[a,b].some(n=>n>=6&&n<=8)},
+ {id:'boss',t:'Lua cheia',d:'As 36 contas misturadas. Uma boa prova antes de um teste na escola.',f:()=>true}
+];
+let sel=null,G=null;
+
+function render(){
+ const lit=litOf(F);
+ let h='';
+ for(let b=2;b<=9;b++)for(let a=2;a<=9;a++){
+  if(a>b){h+='<span></span>';continue}
+  const k=a+'-'+b;
+  h+=`<button class="st l${lv(k)}${sel===k?' sel':''}" data-k="${k}" aria-label="${a} vezes ${b}">${a}×${b}</button>`;
+ }
+ $('grid').innerHTML=h;
+ $('rk').textContent=R[lit===36?4:Math.floor(lit/9)];
+ const live=S.streak>1&&(S.last===day(Date.now())||S.last===day(Date.now()-864e5));
+ $('cnt').textContent=`${lit} de 36 corações acesos`+(live?` · ${S.streak} dias seguidos`:'');
+ $('bar').style.width=(lit/36*100)+'%';
+ $('ms').innerHTML=M.map(m=>{const p=F.filter(f=>m.f(f[0],f[1]));
+  return `<button class="m pnl${m.rec?' rec':''}" data-id="${m.id}"><h3>${m.t}</h3><p>${m.d}</p><span class="pr">${litOf(p)} de ${p.length} acesos</span></button>`}).join('');
+}
+
+function build(m){
+ const pool=F.filter(f=>m.f(f[0],f[1]));
+ if(m.id==='boss')return shuffle(pool.slice());
+ const w=pool.map(f=>({f,w:(4-lv(key(f[0],f[1])))**2+Math.random()*3})).sort((x,y)=>y.w-x.w);
+ const pick=w.slice(0,Math.min(10,pool.length)).map(x=>x.f);
+ const ks=new Set(pick.map(f=>key(f[0],f[1])));
+ shuffle(pool.filter(f=>lv(key(f[0],f[1]))===3&&!ks.has(key(f[0],f[1])))).slice(0,2).forEach(f=>pick.push(f));
+ while(pick.length<12)pick.push(pool[Math.floor(Math.random()*pool.length)]);
+ return shuffle(pick);
+}
+function mk(f){const s=Math.random()<.5,a=s?f[1]:f[0],b=s?f[0]:f[1];
+ return{a,b,div:lv(key(a,b))>=2&&Math.random()<.3,first:true}}
+const res=it=>it.div?it.b:it.a*it.b;
+
+function startTimer(){const t=$('tmr');t.style.transition='none';t.style.width='100%';void t.offsetWidth;t.style.transition='width 12s linear';t.style.width='0'}
+function stopTimer(){const t=$('tmr');t.style.transition='none';t.style.width='0'}
+function show(){$('ans').textContent=G.inp||' '}
+function pow(){const p=$('pow');p.textContent=POW[Math.floor(Math.random()*POW.length)];p.classList.remove('go');void p.offsetWidth;p.classList.add('go')}
+
+function start(m){
+ G={m,q:build(m).map(mk),pos:0,inp:'',fix:false,busy:false,ok1:0,mist:[]};
+ G.total=G.q.length;
+ $('stage').hidden=false;$('pad').hidden=false;$('end').hidden=true;
+ $('ov').classList.add('on');document.body.style.overflow='hidden';
+ ask();
+}
+function ask(){
+ const it=G.q[G.pos];
+ G.inp='';G.fix=false;G.busy=false;G.t0=performance.now();
+ mood('');
+ $('q').textContent=it.div?`${it.a*it.b} : ${it.a}`:`${it.a} × ${it.b}`;
+ $('ans').className='ans';show();$('fb').textContent='';
+ $('fuel').style.width=(G.pos/G.q.length*100)+'%';
+ $('sc').textContent=`${G.pos+1} / ${G.q.length}`;
+ startTimer();
+}
+function press(k){
+ if(!G||G.busy||!$('end').hidden)return;
+ if(!S.mute)ac();
+ const r=String(res(G.q[G.pos]));
+ if(k==='del'){G.inp=G.inp.slice(0,-1);show();return}
+ if(k==='ok'){if(G.inp)check();return}
+ if(G.inp.length>=3)return;
+ G.inp+=k;show();
+ if(G.inp.length>=r.length)check();
+}
+function check(){
+ const it=G.q[G.pos],r=res(it),ok=+G.inp===r,k=key(it.a,it.b),t=performance.now()-G.t0;
+ if(G.fix){
+  if(ok){$('ans').className='ans ok';mood('happy');sfx('soft');G.busy=true;setTimeout(next,600)}
+  else{G.inp='';show();$('ans').className='ans bad'}
+  return;
+ }
+ stopTimer();
+ if(ok){
+  $('ans').className='ans ok';G.busy=true;mood('happy');
+  if(it.first){
+   G.ok1++;
+   if(t<12000){const was=lv(k);S.l[k]=Math.min(3,was+1);pow();
+    if(lv(k)===3&&was<3){sfx('lit');$('fb').innerHTML='<b>Coração aceso! ♡</b>'}else{sfx('ok');$('fb').innerHTML='<b>Certo!</b>'}}
+   else{S.l[k]=Math.max(lv(k),1);sfx('soft');$('fb').innerHTML='<b>Certo</b>, mas demoraste. O coração só cresce com respostas rápidas.'}
+   save();
+  }else{sfx('soft');$('fb').innerHTML='<b>Agora sim!</b>'}
+  setTimeout(next,t<12000?700:1400);
+  return;
+ }
+ $('ans').className='ans bad';mood('sad');
+ if(it.first){S.l[k]=1;save();G.mist.push(k);
+  G.q.splice(Math.min(G.pos+3,G.q.length),0,{a:it.a,b:it.b,div:it.div,first:false})}
+ const full=it.div?`${it.a*it.b} : ${it.a} = ${r}`:`${it.a} × ${it.b} = ${r}`;
+ $('fb').innerHTML=`<b>${full}</b><br>${it.div?`Porque ${it.a} × ${r} = ${it.a*r}. `:''}${hint(it.a,it.b)}<br>Escreve a resposta certa.`;
+ $('sc').textContent=`${G.pos+1} / ${G.q.length}`;
+ G.fix=true;G.busy=true;
+ setTimeout(()=>{if(!G)return;G.busy=false;G.inp='';show();$('ans').className='ans'},800);
+}
+function next(){if(!G)return;G.pos++;if(G.pos>=G.q.length)finish();else ask()}
+
+function finish(){
+ const today=day(Date.now());
+ if(S.last!==today){S.streak=S.last===day(Date.now()-864e5)?(S.streak||0)+1:1;S.last=today}
+ save();
+ const lit=litOf(F),mis=[...new Set(G.mist)];
+ $('fuel').style.width='100%';
+ sfx(mis.length?'ok':'win');
+ $('stage').hidden=true;$('pad').hidden=true;$('end').hidden=false;
+ $('end').innerHTML=`<div class="mini${mis.length?'':' happy'}" style="margin:0 auto;width:120px">${$('mini').innerHTML}</div>
+  <h2 class="big">${mis.length?'Capítulo concluído':'Sem erros! Kawaii!'}</h2>
+  <p>Certas à primeira: <b>${G.ok1} de ${G.total}</b></p>
+  <p>No mapa: <b>${lit} de 36</b> corações acesos${S.streak>1?` · ${S.streak} dias seguidos`:''}</p>
+  ${mis.length?`<div class="mis pnl"><span>A Nimbi diz: revê estas contas.</span>${mis.map(k=>{const[a,b]=k.split('-').map(Number);return `<span><b>${a} × ${b} = ${a*b}</b> — ${hint(a,b)}</span>`}).join('')}</div>`:''}
+  <div class="row"><button class="btn" id="again">Mais um treino</button><button class="btn alt" id="home">Voltar ao mapa</button></div>`;
+}
+function close(){G=null;$('ov').classList.remove('on');document.body.style.overflow='';render()}
+
+$('pad').innerHTML=['1','2','3','4','5','6','7','8','9','del','0','ok'].map(k=>
+ `<button data-k="${k}"${k==='ok'?' class="go"':''} aria-label="${k==='del'?'Apagar':k==='ok'?'Responder':k}">${k==='del'?'⌫':k==='ok'?'OK':k}</button>`).join('');
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)});
+$('end').addEventListener('click',e=>{
+ if(e.target.id==='again')start(G.m);
+ if(e.target.id==='home')close();
+});
+$('quit').addEventListener('click',close);
+document.addEventListener('keydown',e=>{
+ if(!G)return;
+ if(/^[0-9]$/.test(e.key))press(e.key);
+ else if(e.key==='Backspace')press('del');
+ else if(e.key==='Enter'){e.preventDefault();press('ok')}
+ else if(e.key==='Escape')close();
+});
+$('ms').addEventListener('click',e=>{const b=e.target.closest('.m');if(b)start(M.find(m=>m.id===b.dataset.id))});
+$('grid').addEventListener('click',e=>{
+ const b=e.target.closest('.st');if(!b)return;
+ sel=b.dataset.k;const[a,c]=sel.split('-').map(Number);
+ $('info').innerHTML=`<b>${a} × ${c} = ${a*c}</b> · ${LV[lv(sel)]}<br>${hint(a,c)}`;
+ render();
+});
+$('reset').addEventListener('click',()=>{$('conf').hidden=false});
+$('no').addEventListener('click',()=>{$('conf').hidden=true});
+$('yes').addEventListener('click',()=>{S={l:{},last:'',streak:0};save();sel=null;$('conf').hidden=true;
+ $('info').textContent='Toca num coração para ver a resposta e um truque para a decorar.';render()});
+render();
+}
+if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+</script>
+</body>
+</html>
