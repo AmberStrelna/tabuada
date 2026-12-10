@@ -103,7 +103,7 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
     <path d="M103 127q7-7 14 0" stroke="#ff9ccb" stroke-width="3" fill="none" stroke-linecap="round"/>
    </g>
   </svg>
-  <div class="bub">Olá, sou a Nimbi! São só 36 contas — tu consegues ♡</div>
+  <div class="bub" id="bub">Olá, sou a Nimbi! São só 36 contas — tu consegues ♡</div>
   <p class="lead">7×8 e 8×7 são a mesma coisa, e ×1 e ×10 toda a gente já sabe. Por isso a tabuada inteira cabe em 36 corações. Acende-os todos — chegam 5–7 minutos por dia.</p>
   <div class="rank"><b id="rk">Morceguinho</b><span id="cnt">0 de 36 corações acesos</span></div>
   <div class="meter"><i id="bar"></i></div>
@@ -128,6 +128,17 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 <section class="band"><h2>Escolhe um capítulo</h2><div class="ms" id="ms"></div></section>
 
 <style>
+.book{display:grid;gap:10px;margin-top:18px;max-width:760px}
+.pg{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:14px 18px}
+.pg small{display:block;color:var(--lil);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.pg b{font-family:"Mochiy Pop One";font-weight:400;font-size:16px}
+.pg .bt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pg .lk{color:var(--mut);font-size:14px}
+.rd{min-height:40px;padding:0 14px;border-radius:12px;border:2px solid var(--pink);background:none;color:var(--pink);font-weight:800}
+</style>
+<section class="band"><h2>A história da Nimbi</h2><div class="book" id="book"></div></section>
+
+<style>
 .how ul{margin:14px 0 18px;padding-left:20px;max-width:70ch;color:var(--mut);display:grid;gap:8px}
 .how li b{color:var(--ink)}
 .ghost{min-height:44px;padding:0 18px;border-radius:14px;background:none;border:2px solid var(--edge);color:var(--mut);font-weight:700}
@@ -140,6 +151,7 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
   <li><b>Um coração por conta.</b> Cada resposta certa e rápida (menos de 12 segundos) faz o coração subir um nível. À terceira, acende-se a cor-de-rosa.</li>
   <li><b>Lenta também conta</b>, mas o coração só cresce com respostas rápidas. O objetivo é lembrar logo, não fazer a conta de cabeça.</li>
   <li><b>Erraste? Faz parte do treino.</b> A Nimbi mostra um truque, tu escreves a resposta certa e essa conta volta daqui a duas perguntas.</li>
+  <li><b>A história.</b> Cada capítulo abre uma página nova. Acende todos os corações de um capítulo para veres como acaba — e expulsares o Bocejo dali.</li>
   <li><b>Todos os dias um pouco.</b> Um «Treino diário» são 12 perguntas, uns 3–5 minutos.</li>
   <li><b>Sons.</b> Cada resposta certa toca um som. O botão ♪ no canto, durante o treino, liga e desliga os sons.</li>
   <li><b>O progresso fica guardado neste telemóvel</b>, no navegador. Abre sempre aqui e não uses o modo anónimo.</li>
@@ -180,6 +192,48 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .btn{min-height:48px;padding:0 22px;border-radius:16px;border:0;background:var(--pink);color:#fff;font-weight:800}
 .btn.alt{background:var(--pan);border:2px solid var(--edge);color:var(--ink)}
+.news{padding:14px 18px;display:grid;gap:10px;justify-items:center;border-color:var(--lil)}
+.news b{font-family:"Mochiy Pop One";font-weight:400;color:var(--lil);font-size:18px}
+.sty{max-width:560px;width:100%;margin:auto;display:flex;flex-direction:column;gap:14px;padding:12px 0}
+.kick{margin:0;color:var(--lil);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.sty h2{font-size:clamp(28px,7vw,38px)}
+.sc{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start}
+.sc.r{grid-template-columns:minmax(0,1fr) 88px;align-items:center}
+.say{background:#fff;color:#1b1322;border-radius:20px;padding:12px 16px;font-weight:700;font-size:16px;text-align:left}
+.say p{margin:0 0 8px}.say p:last-child{margin:0}
+.say.g{background:#2a2530;color:#d9d3de;border:2px dashed #77707f;font-style:italic;font-weight:400}
+/* Animações discretas */
+.pad button,.m,.st,.rd,.btn,.x,.ghost,.danger{transition:transform .1s ease-out}
+.pad button:active,.rd:active,.btn:active,.x:active,.ghost:active,.danger:active{transform:scale(.92)}
+.m:active{transform:scale(.97)}.st:active{transform:scale(.88)}
+.st.sel{animation:sel .35s ease-out}
+@keyframes sel{45%{transform:scale(1.2)}}
+.ans.tap{animation:tap .16s ease-out}
+@keyframes tap{50%{transform:scale(1.08)}}
+.ans.ok{animation:okp .42s ease-out}
+@keyframes okp{40%{transform:scale(1.2)}}
+.ans.bad{animation:shk .42s ease-in-out}
+@keyframes shk{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.qbox.glow{animation:glow .7s ease-out}
+@keyframes glow{35%{box-shadow:0 0 0 3px rgba(255,79,160,.45),0 0 26px rgba(255,79,160,.4)}}
+.mini.happy .nimbi{animation:hop .5s ease-out}
+@keyframes hop{40%{transform:translateY(-12px) rotate(-4deg)}70%{transform:translateY(2px)}}
+.mini.sad .nimbi{animation:sag .5s ease-out forwards}
+@keyframes sag{to{transform:translateY(5px) rotate(4deg) scale(.96)}}
+.spk{position:absolute;left:50%;top:55%;color:var(--pink);font-size:16px;line-height:1;pointer-events:none;animation:spk .8s ease-out forwards}
+@keyframes spk{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1);opacity:0}}
+.ov.on{animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}}
+.sty>*,.end>*{animation:rise .45s ease-out both}
+.sty>:nth-child(2),.end>:nth-child(2){animation-delay:.06s}.sty>:nth-child(3),.end>:nth-child(3){animation-delay:.12s}
+.sty>:nth-child(4),.end>:nth-child(4){animation-delay:.2s}.sty>:nth-child(5),.end>:nth-child(5){animation-delay:.3s}
+.sty>:nth-child(n+6),.end>:nth-child(n+6){animation-delay:.38s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.spk{display:none}}
+.pic{width:100%;height:auto;display:block;border-radius:18px;border:2px solid var(--edge)}
+.boc{width:100%;height:auto;display:block;animation:float 4.4s ease-in-out infinite}
+.boc .b-g,.glad .boc .b-s{display:none}.glad .boc .b-g{display:inline}
+@media(max-width:420px){.sc{grid-template-columns:64px minmax(0,1fr)}.sc.r{grid-template-columns:minmax(0,1fr) 64px}}
 </style>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Treino">
  <div class="hud"><button class="x" id="quit" aria-label="Voltar ao mapa">✕</button><div class="fuel"><i id="fuel"></i></div><span id="sc"></span><button class="x" id="snd" aria-label="Ligar ou desligar o som">♪</button></div>
@@ -191,6 +245,7 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
  </div>
  <div class="pad" id="pad"></div>
  <div class="stage end" id="end" hidden></div>
+ <div class="sty" id="sty" hidden></div>
 </div>
 
 <script>
@@ -198,6 +253,7 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 const K='mult-quest-v1',$=id=>document.getElementById(id);
 let S={l:{},last:'',streak:0};
 try{const r=JSON.parse(localStorage.getItem(K));if(r&&r.l)S=r}catch(e){}
+if(!S.st)S.st={i:{},f:{}};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const F=[];for(let b=2;b<=9;b++)for(let a=2;a<=b;a++)F.push([a,b]);
 const key=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b);
@@ -247,11 +303,108 @@ const M=[
  {id:'smart',t:'Treino diário',d:'A Nimbi escolhe os corações que ainda faltam e mais dois antigos para rever. O melhor modo para todos os dias.',f:()=>true,rec:1},
  {id:'easy',t:'Cap. 1 · A noite começa',d:'×2, ×5 e ×9 — cada uma tem um truque simples. Depois delas, mais de metade do mapa fica aceso.',f:(a,b)=>[a,b].some(n=>n===2||n===5||n===9)},
  {id:'sq',t:'Cap. 2 · O espelho',d:'2×2, 3×3 … 9×9 — contas-espelho. A partir delas chegas facilmente às vizinhas.',f:(a,b)=>a===b},
- {id:'34',t:'Cap. 3 · ×3 e ×4',d:'Dobrar e somar, dobrar duas vezes.',f:(a,b)=>[a,b].some(n=>n===3||n===4)},
+ {id:'34',t:'Cap. 3 · A Torre do Relógio',d:'×3 e ×4 — dobrar e somar mais uma vez, dobrar duas vezes.',f:(a,b)=>[a,b].some(n=>n===3||n===4)},
  {id:'hard',t:'Cap. 4 · A tempestade',d:'×6, ×7 e ×8 — as mais difíceis. Vem aqui quando os primeiros capítulos estiverem acesos.',f:(a,b)=>[a,b].some(n=>n>=6&&n<=8)},
  {id:'boss',t:'Lua cheia',d:'As 36 contas misturadas. Uma boa prova antes de um teste na escola.',f:()=>true}
 ];
 let sel=null,G=null;
+const poolOf=m=>F.filter(f=>m.f(f[0],f[1]));
+const doneM=m=>{const p=poolOf(m);return litOf(p)===p.length};
+
+/* ---------- História ---------- */
+const BOC=`<svg class="boc" viewBox="0 0 170 130" role="img" aria-label="O Bocejo, uma névoa cinzenta ensonada">
+ <path d="M44 108q10 10 20 0t20 0 20 0 20 0" stroke="#77707f" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <g fill="#77707f"><circle cx="50" cy="72" r="30"/><circle cx="86" cy="54" r="36"/><circle cx="122" cy="72" r="28"/><rect x="40" y="68" width="92" height="40" rx="20"/></g>
+ <path d="M60 50q12-20 34-22" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <g class="b-s">
+  <path d="M62 70h18M94 70h18" stroke="#2a2232" stroke-width="4" stroke-linecap="round"/>
+  <path d="M64 71a7 5 0 0 0 14 0zM96 71a7 5 0 0 0 14 0z" fill="#2a2232"/>
+  <ellipse cx="87" cy="92" rx="8" ry="10" fill="#2a2232"/>
+  <g fill="#b9a3ff" font-family="Mochiy Pop One,sans-serif"><text x="136" y="38" font-size="18">z</text><text x="150" y="22" font-size="13">z</text></g>
+ </g>
+ <g class="b-g">
+  <path d="M63 74q8-10 16 0M95 74q8-10 16 0" stroke="#2a2232" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M78 88q9 9 18 0" stroke="#2a2232" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="60" cy="86" rx="7" ry="4" fill="#ff4fa0" opacity=".5"/><ellipse cx="114" cy="86" rx="7" ry="4" fill="#ff4fa0" opacity=".5"/>
+ </g>
+</svg>`;
+const ORDER=['pro','easy','sq','34','hard','boss'];
+const ST={
+ pro:{k:'Prólogo',t:'Os corações apagados',
+  i:['Todas as noites eu acendo o céu da Cidade Sombria: 36 corações cor-de-rosa, um por cada conta da tabuada.\nMas ontem apareceu o Bocejo — uma névoa cinzenta que acha tudo uma seca. Soprou uma vez… e o céu ficou às escuras.\nUm coração só se volta a acender quando alguém sabe a conta de cor. Sozinha não consigo. Ajudas-me?','Aaah… contas… que seca… zzz']},
+ easy:{k:'Capítulo 1',t:'A noite começa',
+  i:['Começamos pelos corações mais fáceis: ×2, ×5 e ×9. Cada um tem um truque, e eu sei-os todos.\nO Bocejo detesta truques — dão-lhe ainda mais sono.','Truques? Que aborrecido… zzz'],
+  f:['Olha lá para cima! Mais de metade do céu já brilha.\nO Bocejo fugiu a resmungar para o Lago dos Espelhos. Dizem que lá tudo aparece a dobrar…','Isto está a ficar cor-de-rosa demais…']},
+ sq:{k:'Capítulo 2',t:'O espelho',
+  i:['No Lago dos Espelhos cada conta olha para si própria: 3×3, 7×7, 9×9.\nO Bocejo escondeu-se atrás dos reflexos. Se decorares os pares, ele fica sem sítio onde se esconder.','Aqui ninguém me encontra… zzz'],
+  f:['Plim! Os espelhos desfizeram-se em brilhos cor-de-rosa.\nO Bocejo escapou para a Torre do Relógio, onde as engrenagens do 3 e do 4 deixaram de rodar.','Hmpf. Relógios parados são tão relaxantes…']},
+ '34':{k:'Capítulo 3',t:'A Torre do Relógio',
+  i:['Na Torre do Relógio está tudo parado. Para as engrenagens voltarem a rodar, é preciso dobrar.\n×4 é dobrar duas vezes, ×3 é dobrar e somar mais uma vez. Tic… tac…','Deixa estar parado, vá… zzz'],
+  f:['Tic-tac! A torre voltou a andar e o sino tocou tão alto que o Bocejo caiu da cadeira.\nLá de cima vê-se tudo: ele foi esconder-se dentro de uma tempestade enorme.','Numa tempestade ninguém se atreve a entrar… certo?']},
+ hard:{k:'Capítulo 4',t:'A tempestade',
+  i:['Chegámos às contas mais difíceis: ×6, ×7 e ×8. O Bocejo transformou-se numa tempestade cinzenta.\nMas eu sou uma nuvem com um raio — tempestades são comigo. O nosso feitiço é 5-6-7-8: 56 = 7×8.','Zzz… BRUUUM… zzz'],
+  f:['O raio cor-de-rosa atravessou a tempestade de um lado ao outro!\nO Bocejo encolheu até ficar do tamanho de… um bocejo. Só falta uma prova: a noite de Lua cheia.','Está bem, está bem… mas quem manda é a Lua.']},
+ boss:{k:'Final',t:'Lua cheia',
+  i:['Uma vez por mês, a Lua cheia põe o céu inteiro à prova: as 36 contas, todas misturadas.\nSe todos os corações aguentarem acesos, o Bocejo nunca mais apaga nada.','Eu fico a ver… de olhos meio fechados.'],
+  f:['O céu inteiro brilha — 36 corações, nem um apagado!\nE o Bocejo? Afinal só andava aborrecido porque ninguém brincava com ele. Agora é o meu ajudante: quando um coração fica fraquinho, avisa-me com um bocejinho.\nLenda Sombria — és tu ♡','…até foi giro, pronto.'],glad:1}
+};
+const BUB={easy:'Os primeiros corações estão à nossa espera: ×2, ×5 e ×9.',sq:'O Bocejo escondeu-se no Lago dos Espelhos. Vamos lá?','34':'O Bocejo parou a Torre do Relógio. Vamos pô-la a andar?',hard:'O Bocejo virou tempestade. Hora do raio cor-de-rosa!',boss:'Só falta a Lua cheia: as 36 contas juntas.'};
+const ps=t=>t.split('\n').map(x=>`<p>${x}</p>`).join('');
+/* Ilustrações das cenas: corações cinzentos no início, acesos no fim */
+function pic(id,fim){
+ const H=fim?'#ff4fa0':'#4f4359',G=fim?' filter="url(#gl)"':'';
+ const hr=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s||1})" d="M0 3C-5-3-11 1-8 6c2 4 8 7 8 7s6-3 8-7c3-5-3-9-8-3z" fill="${H}"${G}/>`;
+ const hs=pts=>pts.map(p=>hr(...p)).join('');
+ const stars=`<g fill="#f6eef9">${[[24,20],[70,44],[118,16],[176,34],[230,14],[284,40],[300,18],[48,64],[150,58],[262,70]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1:1.6}" opacity="${i%2?.5:.85}"/>`).join('')}</g>`;
+ const fog=fim?'':`<g fill="#77707f" opacity=".35"><ellipse cx="80" cy="60" rx="70" ry="12"/><ellipse cx="240" cy="44" rx="80" ry="10"/></g>`;
+ let s='';
+ if(id==='pro')s=`${stars}${hs([[50,30],[110,48],[170,26],[226,54],[282,32]])}${fog}
+  <path d="M0 140V108h22V92l10-12 10 12v16h18V98h26v-8l8-8 8 8v26h20V86l14-16 14 16v22h22V100h30V88l9-10 9 10v20h24V96l12-14 12 14v12h20V94h20v46z" fill="#06040a"/>
+  <g fill="${fim?'#ff9ccb':'#3a2d45'}"><rect x="30" y="98" width="4" height="5"/><rect x="104" y="96" width="4" height="5"/><rect x="146" y="92" width="4" height="5"/><rect x="216" y="96" width="4" height="5"/><rect x="270" y="102" width="4" height="5"/></g>`;
+ else if(id==='easy')s=`${stars}<path d="M270 18a26 26 0 1 0 22 40 22 22 0 1 1-22-40z" fill="#ffe9a8" opacity=".9"/>
+  ${hs([[40,26],[96,44],[150,22],[204,40],[56,72,.8],[130,70,.8],[230,74,.8]])}${fog}
+  <path d="M0 140v-26c50-22 90-22 140-6s110 8 180-16v48z" fill="#140f1a"/><path d="M0 140v-14c70-16 130-8 190 0s90 0 130-10v24z" fill="#06040a"/>`;
+ else if(id==='sq'){const sky=`<circle cx="250" cy="30" r="16" fill="#ffe9a8" opacity=".9"/>${hs([[50,28],[110,44],[170,24],[210,50],[290,56,.8]])}`;
+  s=`${stars}${sky}${fog}<rect y="78" width="320" height="62" fill="#120c1c"/>
+  <g transform="translate(0 156) scale(1 -1)" opacity=".38">${sky}</g>
+  <g stroke="#b9a3ff" stroke-width="2" stroke-linecap="round" opacity=".45"><path d="M30 92h40M120 102h60M220 96h50M60 118h44M190 124h70"/></g>
+  <path d="M0 78h320" stroke="#3a2d45" stroke-width="3"/>
+  <path d="M0 84q20-10 40 0v-6H0zM270 84q25-12 50-2v-4h-50z" fill="#06040a"/>`}
+ else if(id==='34')s=`${stars}${hs([[40,30],[90,58,.8],[240,30],[290,60,.8]])}${fog}
+  <g fill="none" stroke="#3a2d45" stroke-width="6" stroke-dasharray="6 5"><circle cx="96" cy="112" r="22"/><circle cx="232" cy="104" r="16"/></g>
+  <path d="M136 140V60h48v80z" fill="#1b1322"/><path d="M128 62l32-44 32 44z" fill="#2a2034"/><path d="M160 18v-10" stroke="#ff4fa0" stroke-width="3"/>
+  <circle cx="160" cy="84" r="18" fill="${fim?'#ffd1e7':'#3a2d45'}" stroke="${fim?'#ff4fa0':'#6b5580'}" stroke-width="4"${G}/>
+  <path d="M160 84V72M160 84l9 5" stroke="#1b1322" stroke-width="3" stroke-linecap="round"/>
+  <path d="M150 140v-24a10 10 0 0 1 20 0v24z" fill="#06040a"/><rect x="0" y="134" width="320" height="6" fill="#06040a"/>`;
+ else if(id==='hard')s=`${stars}
+  <g fill="${fim?'#3a2d45':'#4a4352'}"><circle cx="112" cy="56" r="30"/><circle cx="160" cy="44" r="34"/><circle cx="208" cy="58" r="28"/><rect x="92" y="54" width="136" height="30" rx="15"/></g>
+  ${fim?hs([[40,40],[80,96],[270,34],[290,96],[250,118,.8]]):`<g stroke="#8a8494" stroke-width="2" stroke-linecap="round" opacity=".7">${[100,124,148,172,196,220].map((x,i)=>`<path d="M${x} ${92+i%2*6}l-6 14M${x-14} ${116+i%2*4}l-6 14"/>`).join('')}</g>`}
+  <path d="M170 76l-16 30h12l-10 30 26-38h-12l10-22z" fill="${fim?'#ff4fa0':'#b8b2c0'}"${G}/>
+  ${fim?'':'<path d="M92 80l-8 16h7l-6 16 14-20h-7l5-12z" fill="#8a8494"/>'}
+  <rect x="0" y="132" width="320" height="8" fill="#06040a"/>`;
+ else s=`${stars}<circle cx="160" cy="70" r="40" fill="${fim?'#fff3d6':'#c9c0d6'}" opacity="${fim?1:.55}"${G}/>
+  <g fill="#000" opacity=".08"><circle cx="146" cy="58" r="8"/><circle cx="172" cy="82" r="10"/><circle cx="174" cy="56" r="5"/></g>
+  ${hs([...Array(12)].map((_,i)=>{const a=i/12*Math.PI*2;return[160+Math.cos(a)*68,64+Math.sin(a)*52,.8]}))}${fog}
+  <path d="M0 140v-12c60-12 110-6 160 0s110 4 160-4v16z" fill="#06040a"/>`;
+ return `<svg class="pic" viewBox="0 0 320 140" role="img" aria-label="${ST[id].t}"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${fim?'#2a1838':'#16111d'}"/><stop offset="1" stop-color="#0e0b10"/></linearGradient><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="320" height="140" fill="url(#sk)"/>${s}</svg>`;
+}
+function openOv(){$('ov').classList.add('on');document.body.style.overflow='hidden'}
+/* btns: [[acção,texto,alt?]] */
+function story(id,part,btns){
+ const s=ST[id],[n,b]=s[part],fim=part==='f';
+ S.st.i[id]=1;if(fim)S.st.f[id]=1;save();
+ openOv();$('stage').hidden=true;$('pad').hidden=true;$('end').hidden=true;$('sty').hidden=false;
+ $('fuel').style.width=G?$('fuel').style.width:'0';if(!G)$('sc').textContent='';
+ const nim=$('mini').querySelector('svg').outerHTML;
+ $('sty').innerHTML=`<p class="kick">${s.k}${fim?' · fim':''}</p><h2 class="big">${s.t}</h2>
+  ${pic(id,fim)}
+  <div class="sc"><div class="who${fim?' happy':''}">${nim}</div><div class="say">${ps(n)}</div></div>
+  <div class="sc r"><div class="say g">${b}</div><div class="who${s.glad&&fim?' glad':''}">${BOC}</div></div>
+  <div class="row">${btns.map(x=>`<button class="btn${x[2]?' alt':''}" data-a="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+ $('ov').scrollTop=0;
+}
+let SQ=[],SM=null;
+function seq(){const [id,part]=SQ.shift();story(id,part,[SQ.length?['next','Continuar →']:['go','Vamos! ♡']])}
 
 function render(){
  const lit=litOf(F);
@@ -268,6 +421,14 @@ function render(){
  $('bar').style.width=(lit/36*100)+'%';
  $('ms').innerHTML=M.map(m=>{const p=F.filter(f=>m.f(f[0],f[1]));
   return `<button class="m pnl${m.rec?' rec':''}" data-id="${m.id}"><h3>${m.t}</h3><p>${m.d}</p><span class="pr">${litOf(p)} de ${p.length} acesos</span></button>`}).join('');
+ const nx=ORDER.slice(1).find(id=>!doneM(M.find(m=>m.id===id)));
+ $('bub').textContent=!S.st.i.pro?'Olá, sou a Nimbi! O Bocejo apagou o meu céu. Ajudas-me? ♡':nx?BUB[nx]:'O céu inteiro brilha. Obrigada, Lenda Sombria ♡';
+ $('book').innerHTML=ORDER.map(id=>{const s=ST[id],m=M.find(x=>x.id===id),i=S.st.i[id],f=S.st.f[id];
+  let bt=i?`<button class="rd" data-r="${id}:i">${id==='pro'?'Ler':'Início'}</button>`:'';
+  if(f)bt+=`<button class="rd" data-r="${id}:f">Fim ♡</button>`;
+  else if(!i)bt+=`<span class="lk">🔒 ${id==='pro'?'Começa um treino para abrir':'Começa o capítulo para abrir'}</span>`;
+  else if(m){const p=poolOf(m);bt+=`<span class="lk">🔒 o fim: ${litOf(p)} de ${p.length} ♡</span>`}
+  return `<div class="pg pnl"><span><small>${s.k}</small><b>${s.t}</b></span><span class="bt">${bt}</span></div>`}).join('');
 }
 
 function build(m){
@@ -287,13 +448,25 @@ const res=it=>it.div?it.b:it.a*it.b;
 function startTimer(){const t=$('tmr');t.style.transition='none';t.style.width='100%';void t.offsetWidth;t.style.transition='width 12s linear';t.style.width='0'}
 function stopTimer(){const t=$('tmr');t.style.transition='none';t.style.width='0'}
 function show(){$('ans').textContent=G.inp||' '}
+const re=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+function setAns(c){const e=$('ans');e.className='ans';void e.offsetWidth;e.className='ans '+c}
+function burst(n){const b=document.querySelector('.qbox');re(b,'glow');
+ for(let i=0;i<n;i++){const s=document.createElement('span'),a=Math.PI*2*i/n+Math.random()*.5,d=70+Math.random()*50;
+  s.className='spk';s.textContent=i%2?'♡':'✦';s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d*.55+'px');
+  b.appendChild(s);setTimeout(()=>s.remove(),850)}}
 function pow(){const p=$('pow');p.textContent=POW[Math.floor(Math.random()*POW.length)];p.classList.remove('go');void p.offsetWidth;p.classList.add('go')}
 
 function start(m){
+ SQ=[];
+ if(!S.st.i.pro)SQ.push(['pro','i']);
+ if(ST[m.id]&&!S.st.i[m.id])SQ.push([m.id,'i']);
+ if(SQ.length){G=null;SM=m;seq()}else begin(m);
+}
+function begin(m){
  G={m,q:build(m).map(mk),pos:0,inp:'',fix:false,busy:false,ok1:0,mist:[]};
  G.total=G.q.length;
- $('stage').hidden=false;$('pad').hidden=false;$('end').hidden=true;
- $('ov').classList.add('on');document.body.style.overflow='hidden';
+ $('stage').hidden=false;$('pad').hidden=false;$('end').hidden=true;$('sty').hidden=true;
+ openOv();
  ask();
 }
 function ask(){
@@ -307,36 +480,36 @@ function ask(){
  startTimer();
 }
 function press(k){
- if(!G||G.busy||!$('end').hidden)return;
+ if(!G||G.busy||!$('end').hidden||!$('sty').hidden)return;
  if(!S.mute)ac();
  const r=String(res(G.q[G.pos]));
  if(k==='del'){G.inp=G.inp.slice(0,-1);show();return}
  if(k==='ok'){if(G.inp)check();return}
  if(G.inp.length>=3)return;
- G.inp+=k;show();
+ G.inp+=k;show();re($('ans'),'tap');
  if(G.inp.length>=r.length)check();
 }
 function check(){
  const it=G.q[G.pos],r=res(it),ok=+G.inp===r,k=key(it.a,it.b),t=performance.now()-G.t0;
  if(G.fix){
-  if(ok){$('ans').className='ans ok';mood('happy');sfx('soft');G.busy=true;setTimeout(next,600)}
-  else{G.inp='';show();$('ans').className='ans bad'}
+  if(ok){setAns('ok');mood('happy');burst(4);sfx('soft');G.busy=true;setTimeout(next,600)}
+  else{G.inp='';show();setAns('bad')}
   return;
  }
  stopTimer();
  if(ok){
-  $('ans').className='ans ok';G.busy=true;mood('happy');
+  setAns('ok');G.busy=true;mood('happy');
   if(it.first){
    G.ok1++;
    if(t<12000){const was=lv(k);S.l[k]=Math.min(3,was+1);pow();
-    if(lv(k)===3&&was<3){sfx('lit');$('fb').innerHTML='<b>Coração aceso! ♡</b>'}else{sfx('ok');$('fb').innerHTML='<b>Certo!</b>'}}
-   else{S.l[k]=Math.max(lv(k),1);sfx('soft');$('fb').innerHTML='<b>Certo</b>, mas demoraste. O coração só cresce com respostas rápidas.'}
+    if(lv(k)===3&&was<3){sfx('lit');burst(10);$('fb').innerHTML='<b>Coração aceso! ♡</b>'}else{sfx('ok');burst(6);$('fb').innerHTML='<b>Certo!</b>'}}
+   else{S.l[k]=Math.max(lv(k),1);sfx('soft');burst(3);$('fb').innerHTML='<b>Certo</b>, mas demoraste. O coração só cresce com respostas rápidas.'}
    save();
-  }else{sfx('soft');$('fb').innerHTML='<b>Agora sim!</b>'}
+  }else{sfx('soft');burst(4);$('fb').innerHTML='<b>Agora sim!</b>'}
   setTimeout(next,t<12000?700:1400);
   return;
  }
- $('ans').className='ans bad';mood('sad');
+ setAns('bad');mood('sad');
  if(it.first){S.l[k]=1;save();G.mist.push(k);
   G.q.splice(Math.min(G.pos+3,G.q.length),0,{a:it.a,b:it.b,div:it.div,first:false})}
  const full=it.div?`${it.a*it.b} : ${it.a} = ${r}`:`${it.a} × ${it.b} = ${r}`;
@@ -352,13 +525,20 @@ function finish(){
  if(S.last!==today){S.streak=S.last===day(Date.now()-864e5)?(S.streak||0)+1:1;S.last=today}
  save();
  const lit=litOf(F),mis=[...new Set(G.mist)];
+ const nw=ORDER.filter(id=>id!=='pro'&&!S.st.f[id]&&doneM(M.find(m=>m.id===id)));
+ G.nw=nw;
  $('fuel').style.width='100%';
- sfx(mis.length?'ok':'win');
- $('stage').hidden=true;$('pad').hidden=true;$('end').hidden=false;
+ sfx(mis.length&&!nw.length?'ok':'win');
+ $('stage').hidden=true;$('pad').hidden=true;$('end').hidden=false;$('sty').hidden=true;
+ let tale='';
+ if(nw.length)tale=`<div class="news pnl"><b>✦ Nova página da história!</b><span>${nw.map(id=>`<button class="btn" data-f="${id}">${ST[id].k}: o fim</button>`).join(' ')}</span></div>`;
+ else if(ST[G.m.id]&&G.m.id!=='boss'){const p=poolOf(G.m),n=p.length-litOf(p);
+  tale=`<p style="color:var(--lil);font-weight:800">Faltam ${n} ${n===1?'coração':'corações'} para expulsar o Bocejo deste capítulo.</p>`}
  $('end').innerHTML=`<div class="mini${mis.length?'':' happy'}" style="margin:0 auto;width:120px">${$('mini').innerHTML}</div>
   <h2 class="big">${mis.length?'Capítulo concluído':'Sem erros! Kawaii!'}</h2>
   <p>Certas à primeira: <b>${G.ok1} de ${G.total}</b></p>
   <p>No mapa: <b>${lit} de 36</b> corações acesos${S.streak>1?` · ${S.streak} dias seguidos`:''}</p>
+  ${tale}
   ${mis.length?`<div class="mis pnl"><span>A Nimbi diz: revê estas contas.</span>${mis.map(k=>{const[a,b]=k.split('-').map(Number);return `<span><b>${a} × ${b} = ${a*b}</b> — ${hint(a,b)}</span>`}).join('')}</div>`:''}
   <div class="row"><button class="btn" id="again">Mais um treino</button><button class="btn alt" id="home">Voltar ao mapa</button></div>`;
 }
@@ -370,9 +550,22 @@ $('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pr
 $('end').addEventListener('click',e=>{
  if(e.target.id==='again')start(G.m);
  if(e.target.id==='home')close();
+ const f=e.target.closest('[data-f]');
+ if(f)story(f.dataset.f,'f',[['back','← Resultados',1],['home','Voltar ao mapa']]);
 });
+$('sty').addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='next')seq();
+ else if(a==='go'){const m=SM;SM=null;begin(m)}
+ else if(a==='back'){$('sty').hidden=true;$('end').hidden=false;$('ov').scrollTop=0}
+ else close();
+});
+$('book').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;
+ const[id,part]=b.dataset.r.split(':');G=null;story(id,part,[['home','Fechar']])});
 $('quit').addEventListener('click',close);
 document.addEventListener('keydown',e=>{
+ if(!$('ov').classList.contains('on'))return;
+ if(e.key==='Escape'){close();return}
  if(!G)return;
  if(/^[0-9]$/.test(e.key))press(e.key);
  else if(e.key==='Backspace')press('del');
@@ -388,7 +581,7 @@ $('grid').addEventListener('click',e=>{
 });
 $('reset').addEventListener('click',()=>{$('conf').hidden=false});
 $('no').addEventListener('click',()=>{$('conf').hidden=true});
-$('yes').addEventListener('click',()=>{S={l:{},last:'',streak:0};save();sel=null;$('conf').hidden=true;
+$('yes').addEventListener('click',()=>{S={l:{},last:'',streak:0,st:{i:{},f:{}},mute:S.mute};save();sel=null;$('conf').hidden=true;
  $('info').textContent='Toca num coração para ver a resposta e um truque para a decorar.';render()});
 render();
 }
