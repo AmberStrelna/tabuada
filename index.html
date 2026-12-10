@@ -122,8 +122,16 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .m h3{margin:0;font-family:"Mochiy Pop One";font-weight:400;font-size:17px;line-height:1.25}
 .m p{margin:0;color:var(--mut);font-size:15px}
 .m .pr{margin-top:auto;font-size:13px;font-weight:800;color:var(--pink)}
-.m.rec{background:var(--pink);border-color:var(--pink);outline-color:rgba(255,255,255,.55);color:#fff}
-.m.rec p,.m.rec .pr{color:#fff}
+.m{position:relative;overflow:hidden;isolation:isolate}
+.m>*{position:relative;z-index:1}
+.m .bgp{position:absolute;inset:0;z-index:-2;transition:filter .8s}
+.m .bgp svg{width:100%;height:100%;border:0;border-radius:0}
+.m::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(14,11,16,.82) 0%,rgba(14,11,16,.5) 55%,rgba(14,11,16,0) 100%)}
+.m p{color:#e6dcef}
+.m h3,.m p,.m .pr{text-shadow:0 1px 3px #000,0 0 10px #0e0b10}
+.m.rec{border-color:var(--pink);border-width:3px}
+.m.rec h3{color:var(--pink)}
+.m .tag{position:absolute;top:12px;right:14px;z-index:1;background:var(--pink);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
 </style>
 <section class="band"><h2>Escolhe um capítulo</h2><div class="ms" id="ms"></div></section>
 
@@ -351,8 +359,9 @@ const ST={
 const BUB={easy:'Os primeiros corações estão à nossa espera: ×2, ×5 e ×9.',sq:'O Bocejo escondeu-se no Lago dos Espelhos. Vamos lá?','34':'O Bocejo parou a Torre do Relógio. Vamos pô-la a andar?',hard:'O Bocejo virou tempestade. Hora do raio cor-de-rosa!',boss:'Só falta a Lua cheia: as 36 contas juntas.'};
 const ps=t=>t.split('\n').map(x=>`<p>${x}</p>`).join('');
 /* Ilustrações das cenas: corações cinzentos no início, acesos no fim */
+let PU=0;
 function pic(id,fim){
- const H=fim?'#ff4fa0':'#4f4359',G=fim?' filter="url(#gl)"':'';
+ const u=++PU,H=fim?'#ff4fa0':'#4f4359',G=fim?` filter="url(#gl${u})"`:'';
  const hr=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s||1})" d="M0 3C-5-3-11 1-8 6c2 4 8 7 8 7s6-3 8-7c3-5-3-9-8-3z" fill="${H}"${G}/>`;
  const hs=pts=>pts.map(p=>hr(...p)).join('');
  const stars=`<g fill="#f6eef9">${[[24,20],[70,44],[118,16],[176,34],[230,14],[284,40],[300,18],[48,64],[150,58],[262,70]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1:1.6}" opacity="${i%2?.5:.85}"/>`).join('')}</g>`;
@@ -386,7 +395,7 @@ function pic(id,fim){
   <g fill="#000" opacity=".08"><circle cx="146" cy="58" r="8"/><circle cx="172" cy="82" r="10"/><circle cx="174" cy="56" r="5"/></g>
   ${hs([...Array(12)].map((_,i)=>{const a=i/12*Math.PI*2;return[160+Math.cos(a)*68,64+Math.sin(a)*52,.8]}))}${fog}
   <path d="M0 140v-12c60-12 110-6 160 0s110 4 160-4v16z" fill="#06040a"/>`;
- return `<svg class="pic" viewBox="0 0 320 140" role="img" aria-label="${ST[id].t}"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${fim?'#2a1838':'#16111d'}"/><stop offset="1" stop-color="#0e0b10"/></linearGradient><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="320" height="140" fill="url(#sk)"/>${s}</svg>`;
+ return `<svg class="pic" viewBox="0 0 320 140" role="img" aria-label="${ST[id].t}"><defs><linearGradient id="sk${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${fim?'#2a1838':'#16111d'}"/><stop offset="1" stop-color="#0e0b10"/></linearGradient><filter id="gl${u}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="320" height="140" fill="url(#sk${u})"/>${s}</svg>`;
 }
 function openOv(){$('ov').classList.add('on');document.body.style.overflow='hidden'}
 /* btns: [[acção,texto,alt?]] */
@@ -420,7 +429,8 @@ function render(){
  $('cnt').textContent=`${lit} de 36 corações acesos`+(live?` · ${S.streak} dias seguidos`:'');
  $('bar').style.width=(lit/36*100)+'%';
  $('ms').innerHTML=M.map(m=>{const p=F.filter(f=>m.f(f[0],f[1]));
-  return `<button class="m pnl${m.rec?' rec':''}" data-id="${m.id}"><h3>${m.t}</h3><p>${m.d}</p><span class="pr">${litOf(p)} de ${p.length} acesos</span></button>`}).join('');
+  const fr=litOf(p)/p.length,sid=ST[m.id]?m.id:'pro';
+  return `<button class="m pnl${m.rec?' rec':''}" data-id="${m.id}"><span class="bgp" aria-hidden="true" style="filter:grayscale(${(1-fr).toFixed(2)}) brightness(${(.7+.45*fr).toFixed(2)})">${pic(sid,true).replace('class="pic"','preserveAspectRatio="xMidYMax slice"').replace(/role="img" aria-label="[^"]*"/,'')}</span>${m.rec?'<span class="tag">recomendado</span>':''}<h3>${m.t}</h3><p>${m.d}</p><span class="pr">${litOf(p)} de ${p.length} acesos</span></button>`}).join('');
  const nx=ORDER.slice(1).find(id=>!doneM(M.find(m=>m.id===id)));
  $('bub').textContent=!S.st.i.pro?'Olá, sou a Nimbi! O Bocejo apagou o meu céu. Ajudas-me? ♡':nx?BUB[nx]:'O céu inteiro brilha. Obrigada, Lenda Sombria ♡';
  $('book').innerHTML=ORDER.map(id=>{const s=ST[id],m=M.find(x=>x.id===id),i=S.st.i[id],f=S.st.f[id];
